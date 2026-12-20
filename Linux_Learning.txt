@@ -1,0 +1,25 @@
+Systemd --> This is the manager of all services which are running on a machine. This will manage and run the service if it has stopped and can start on every boot.
+systemd lives in /etc/systemd/system within this we need to create <<servicename>>.service files.
+example:
+if we have a script which is on /opt/tst/soup.sh --> this script will put the string recipe for every 5 seconds. 
+soup.service content is 
+[Unit]
+Description=Soup
+[Service]
+ExecStart=/opt/tst/soup.sh
+Restart=always. --> This will start immediately after the service stops.
+[Install]
+WantedBy=multi-user.target. --> This will start on every reboot.
+
+
+Post creation of this file we need to start it by 
+
+systemctl start/stop soup. --> This will start the serivce and keep its under systemd monitoring.
+
+systemctl status soup. --> this will give the current service status.
+
+systemctl deamon-reload. --> for any change in the service file we need to run this so systemctl will get the latest file.
+
+systemctl enable soup. --> this will enable the service file
+
+systemctl is-enabled soup --> this will check is service is enabled or not
