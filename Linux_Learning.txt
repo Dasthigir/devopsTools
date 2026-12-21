@@ -23,3 +23,48 @@ systemctl deamon-reload. --> for any change in the service file we need to run t
 systemctl enable soup. --> this will enable the service file
 
 systemctl is-enabled soup --> this will check is service is enabled or not
+
+++++++++++++++++++++++++++++++++++++
+SSH CONNECTIONS
+
+SSH KEYS:
+
+ssh username@hostname --> this will connect to a remote host with username and it prompts for the password.
+
+on a server there will multiple connections to connect on a specific connect we should use right port.
+
+ssh -p <<port number>> username@hostname --> this will connect to the server with a specific connection.
+
+to connect to a server without password follow this
+
+on our machine use ssh-keygen --> this will generate two keys ed25519 and ed25519.pud
+
+ssh-copy-id <<username>>@<<hostname>>  --> this will prompt for the password and now run ssh <<username>>@<<hostname>> this will connect to remote server without passpword.
+
+scp <<username>>@<<hostname>>:filnename destnaion filename
+
+You want to	   --> You type
+log in   -->      	ssh user@server
+another port    --> 	-p and the number
+make a key pair	   --> ssh-keygen -t and the type
+put the lock on a server	   -->  ssh-copy-id user@server
+run one command there	   -->  ssh user@server and the command
+copy a file	   -->  scp user@server:file here
+test the settings	   -->  sudo sshd -t
+
++++++++++++++++++++++++++++++++++++
+
+Create a cronjob using crontab -e 
+
+see your jobs	--> crontab -l
+change them	--> crontab -e
+every minute	--> * * * * *
+each day at 03:15	--> 15 3 * * *
+keep words and errors	--> >> file 2>&1
+find the full path	--> which program
+know the server's time	--> date
+
+
+
+
+
