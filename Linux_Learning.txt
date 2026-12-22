@@ -67,39 +67,6 @@ find the full path	--> which program
 know the server's time	--> date
 
 
-@@@@@@@@@@@@@@@@@@ IP Address @@@@@@@@@@@@@@@@@@@@@@@@@
-
-
-
-An IPv4 address is four numbers from 0 to 255 that name one network interface. A port is a number from 1 to 65535 on which a program listens for connections.
-
-Private begin with	--> Seen in
-10.	                --> companies, clouds, this lab
-172.16. to 172.31.	--> Docker
-192.168.	          -->your home
-0.0.0.0 is for all, 127.0.0.1 is only for this server.
-
-Rest all will be Public
-
---> sudo ss -tlnp: every open door and who stands behind it.
-
-!!!!!!!!!!!!!!!!!!!!!!!TCP and UDP !!!!!!!!!!!!!!!!!!!!!!!
-      
-TCP makes sure that everything arrives. UDP just sends, and is faster.
-
-TCP is connection oriented: a handshake, numbered bytes, acknowledgements and retransmission. UDP sends single datagrams without connection, confirmation or order.
-
-You want to	            --> You type
-wait for calls	        --> nc -l -d -k port &
-call and say something	--> echo text | nc -N address port
-only test a TCP door	  --> nc -z -v address port
-throw a postcard	      --> echo text | nc -u -w 1 address port
-see all doors, both kinds -->	sudo ss -tulnp
-    In this t is for tcp and u for udp.
-
-##################
-
-
 
 
 
