@@ -204,3 +204,87 @@ SSTP: Developed by Microsoft and well-suited for Windows environments.
 Choosing a VPN Protocol:
 The best protocol depends on your specific needs and priorities, including security, speed, compatibility, and ease of use. 
 *****************************************
+
+
+Learnings for All CS LABS
+
+@@@@@@@@@@@@@@@@@@ IP Address @@@@@@@@@@@@@@@@@@@@@@@@@
+
+
+
+An IPv4 address is four numbers from 0 to 255 that name one network interface. A port is a number from 1 to 65535 on which a program listens for connections.
+
+Private begin with	--> Seen in
+10.	                --> companies, clouds, this lab
+172.16. to 172.31.	--> Docker
+192.168.	          -->your home
+0.0.0.0 is for all, 127.0.0.1 is only for this server.
+
+Rest all will be Public
+
+--> sudo ss -tlnp: every open door and who stands behind it.
+
+!!!!!!!!!!!!!!!!!!!!!!!TCP and UDP !!!!!!!!!!!!!!!!!!!!!!!
+      
+TCP makes sure that everything arrives. UDP just sends, and is faster.
+
+TCP is connection oriented: a handshake, numbered bytes, acknowledgements and retransmission. UDP sends single datagrams without connection, confirmation or order.
+
+You want to	            --> You type
+wait for calls	        --> nc -l -d -k port &
+call and say something	--> echo text | nc -N address port
+only test a TCP door	  --> nc -z -v address port
+throw a postcard	      --> echo text | nc -u -w 1 address port
+see all doors, both kinds -->	sudo ss -tulnp
+    In this t is for tcp and u for udp.
+
+################## Subnets and CIDR ##############
+
+Each number is made of 8 small switches, called bits. So the slash counts by eight:
+
+Slash	The street is	Example
+/8	the first number	10.0.2.15
+/16	the first two	10.0.2.15
+/24	the first three	10.0.2.15
+
+In the street	--> On the network	--> Its name
+the street	--> computers that reach each other directly	--> subnet
+how long it is	--> the number after the slash	--> CIDR
+a call to the whole street	--> the last address --> broadcast
+the gate at the end	--> the way to all other streets	--> gateway
+
+Where does the street end?
+      
+/8  --> Only first one in the ip address is the street and rest all are houses.
+/16  --> Only first and second in the ip add is the street and rest all are houses.
+/24  --> Only first ,second and thrid one in the ip add is the street and rest all are houses.
+
+8, 16, 24: count the bits from the left.
+
+You do not have to count yourself, ipcalc does it. What you will type:
+
+Piece	--> It means
+ipcalc	 --> explain an address to me
+-b	--> without the bits, only numbers
+192.168.5.0/24	--> the street you ask about
+
+This is a sample
+
+ipcalc -b 192.168.5.0/24
+Address:   192.168.5.0          
+Netmask:   255.255.255.0 = 24   
+Wildcard:  0.0.0.255            
+=>
+Network:   192.168.5.0/24       
+HostMin:   192.168.5.1          
+HostMax:   192.168.5.254        
+Broadcast: 192.168.5.255        
+Hosts/Net: 254                   Class C, Private Internet
+
+You want to know	--> You type
+how long is this street	--> ipcalc -b address/slash
+which way to this house	--> ip route get address
+where is my gateway	--> ip route
+give a card an address	--> sudo ip addr add address/slash dev card
+
+
