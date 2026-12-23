@@ -287,4 +287,66 @@ which way to this house	--> ip route get address
 where is my gateway	--> ip route
 give a card an address	--> sudo ip addr add address/slash dev card
 
+To check if an IP is in my network or not use "ip get route <<ip address>>" 
+ we can find by "No via: same street. With via: through the gateway."
+
+ip route --> this command will show the default gateway and our network details.
+ip route del default --> this command will delete the default gateway and now the ip outside of network cannot be accessiable
+ip route add default via <<ip address from same netwrok>> this will create a gateway through the ip we gave to accesss other networks
+
+dev eth0 is the network card, A netwrok card can have more than one ip address. To add more
+
+sudo ip addr add <<ip address>>/<<cidr>>. example: sudo ip addr add 10.0.2.60/8
+
+00000000000000 DNS and Mail Server 0000000000
+
+DNS is the phone book of the network: you give it a name, it gives you the number. 
+
+The Domain Name System maps domain names to records, such as IP addresses. A resolver asks a DNS server, usually over UDP port 53.
+
+dig command will help to get details from DNS. ex: dig menu.cafe.internal ex2: dig +short menu.cafe.internal
+
+dig for the whole story, dig +short for the number.
+
+there are 4 kinds of 
+  dig +short A menu.cafe.internal. --> this will give ip assigned to the domain name
+  dig +short MX menu.cafe.internal. --> this will give mail server details of this domain
+  dig +short TXT menu.cafe.internal. --> this will give the note assoicated with domain name.
+  dig +short www.menu.cafe.internal. --> this will give cname details of the domain.
+
+  cat /etc/resolv.conf --> this is used to find the domain name server details.
+
+  within /etc/hosts there will be ip domain name details. this will be checked only by ping not by dig.
+
+99999999999 HTTP 9999999999
+
+HTTP is a text protocol over TCP. A request has a method, a path and headers. A response has a status code, headers and a body.
+
+*	curl tells what it does
+>	the request: what you sent
+<	the response: what came back
+
+You want to see	          --> You type
+the page	                --> curl address/path
+the code and the headers	--> curl -I address/path
+both together	            --> curl -i address/path
+where a redirect ends	    --> curl -L address/path
+every line that is sent	  --> curl -v address/path
+
+Understand responses 
+  Anything with 2** it is good
+  Anything with 3** the path has moved. so we need to use curl -L ip/path
+  Anything with 4** 404 the path is not available and 403 we don't have access to the path
+  Anything with 5** server is broken
+        curl -s -X POST ip/path • Submits new data to a server to create a new resource.
+        curl -s -X PUT ip/path Updates or completely replaces an existing resource on a server.
+        curl -s -X DELETE ip/path Removes a specified resource from a server.
+        curl -s -X GET ip/path Retrieves data from a server without making any changes to it.
+  
+  
+
+
+
+
+
 
