@@ -308,6 +308,11 @@ dig command will help to get details from DNS. ex: dig menu.cafe.internal ex2: d
 
 dig for the whole story, dig +short for the number.
 
+this is sample of dns file.
+local=/cafe.internal/
+host-record=cafe.internal,10.0.2.41
+host-record=tea.cafe.internal,10.0.2.30
+
 there are 4 kinds of 
   dig +short A menu.cafe.internal. --> this will give ip assigned to the domain name
   dig +short MX menu.cafe.internal. --> this will give mail server details of this domain
